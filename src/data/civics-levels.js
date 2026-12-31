@@ -83,9 +83,26 @@ const BANKS = {
   ]
 };
 
+const _bags = new Map();
+const _lastPrompt = new Map();
+function drawFromBank(levelId, bank) {
+  let bag = _bags.get(levelId);
+  if (!bag || bag.length === 0) {
+    bag = shuffle([...bank]);
+    const prev = _lastPrompt.get(levelId);
+    if (bag.length > 1 && bag[bag.length - 1].prompt === prev) {
+      [bag[0], bag[bag.length - 1]] = [bag[bag.length - 1], bag[0]];
+    }
+    _bags.set(levelId, bag);
+  }
+  const item = bag.pop();
+  _lastPrompt.set(levelId, item.prompt);
+  return item;
+}
+
 export function generateCivicsQuestion(levelId) {
   const bank = BANKS[levelId] || BANKS.constitution;
-  const item = bank[Math.floor(Math.random() * bank.length)];
+  const item = drawFromBank(levelId, bank);
   return {
     prompt: item.prompt,
     svg: item.svg || "",
