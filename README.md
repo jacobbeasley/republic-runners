@@ -1,5 +1,7 @@
 # Republic Runners 🏛️🗺️
 
+![Gameplay Demo](./assets/demo.gif)
+
 An 8-bit Time-Machine & Town Hall RPG aligned to the **C3 Social Studies Framework, Jump$tart Personal Finance, and GED Social Studies** (Ages 11–18)!
 
 **[▶ Play Now on GitHub Pages](https://jacobbeasley.github.io/republic-runners/)**
