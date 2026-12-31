@@ -1,6 +1,7 @@
 import { getLevel, generateCivicsQuestion } from "../data/civics-levels.js";
 import { getHero } from "../data/heroes.js";
 import { gameAudio } from "../audio.js";
+import { gameTts } from "../tts.js";
 import { drawHeroSprite, drawMonsterSprite, drawStarIcon } from "../sprites.js";
 import { updateProfile, MAX_HEARTS } from "../storage.js";
 import { launchFlyingStar, launchConfettiShower } from "../effects.js";
@@ -48,6 +49,7 @@ export function renderCivicsChaseScreen(rootEl, ctx, levelId, monsterObj, openin
           <span class="hud-pill" id="hudCombo" style="background:#fef3c7;color:#92400e;">×1</span>
           <span class="hud-pill hud-hearts-pill" id="hudHearts">${"❤️".repeat(Math.max(0, prof.hearts ?? MAX_HEARTS)) || "💔"}</span>
           <span class="hud-pill hud-star-pill" id="hudStarCounter">★ ${prof.totalStars}</span>
+          <button type="button" class="btn btn-icon" id="btnVoice" title="Toggle Voice Read-Aloud">${state.settings.voiceEnabled !== false ? "🗣️ON" : "🗣️OFF"}</button>
           <button type="button" class="btn btn-icon" id="btnSfx">${state.settings.sfxMuted ? "🔇" : "🔊"}</button>
           <button type="button" class="btn btn-icon" id="btnBgm">${state.settings.bgmEnabled ? "🎵ON" : "🎵OFF"}</button>
         </div>
@@ -60,6 +62,7 @@ export function renderCivicsChaseScreen(rootEl, ctx, levelId, monsterObj, openin
       <div class="pixel-panel" style="padding:14px;text-align:center;margin-bottom:10px;">
         <div style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
           <span id="qPrompt" style="font-family:var(--font-mono);font-size:clamp(14px,2.5vw,18px);font-weight:900;max-width:650px;line-height:1.45;"></span>
+          <button type="button" class="btn btn-gold btn-sm" id="btnReadAloud">🔊 Read Aloud</button>
           <button type="button" class="btn btn-sm" id="btnHintScroll">💡 Hint Scroll</button>
         </div>
         <div id="qVisual" style="margin:6px 0 10px;"></div>
@@ -87,6 +90,7 @@ export function renderCivicsChaseScreen(rootEl, ctx, levelId, monsterObj, openin
       .map((ch) => `<button type="button" class="btn btn-gold" data-choice="${esc(ch)}" style="font-size:14px;padding:12px 10px;justify-content:center;font-weight:900;text-align:center;">${esc(ch)}</button>`)
       .join("");
     qChoices.querySelectorAll("[data-choice]").forEach((btn) => btn.addEventListener("click", () => handleChoice(btn.dataset.choice, btn)));
+    gameTts.speak(currentQ.spoken || currentQ.prompt);
   }
 
   function handleChoice(val, btnEl) {
@@ -104,6 +108,8 @@ export function renderCivicsChaseScreen(rootEl, ctx, levelId, monsterObj, openin
     }
   }
 
+  rootEl.querySelector("#btnVoice")?.addEventListener("click", (e) => { const st = ctx.toggleVoice(); e.currentTarget.textContent = st.settings.voiceEnabled !== false ? "🗣️ON" : "🗣️OFF"; });
+  rootEl.querySelector("#btnReadAloud")?.addEventListener("click", () => { gameAudio.playClick(); gameTts.speak(currentQ.spoken || currentQ.prompt, { force: true }); });
   rootEl.querySelector("#btnHintScroll")?.addEventListener("click", () => { gameAudio.playClick(); qHintBox.hidden = !qHintBox.hidden; });
   rootEl.querySelector("#btnSfx")?.addEventListener("click", (e) => { const st = ctx.toggleSfx(); e.currentTarget.textContent = st.settings.sfxMuted ? "🔇" : "🔊"; });
   rootEl.querySelector("#btnBgm")?.addEventListener("click", (e) => { const st = ctx.toggleBgm(monsterObj.isBoss ? "./assets/music/boss.mp3" : "./assets/music/chase.mp3"); e.currentTarget.textContent = st.settings.bgmEnabled ? "🎵ON" : "🎵OFF"; });
