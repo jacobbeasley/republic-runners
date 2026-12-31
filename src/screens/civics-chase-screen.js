@@ -20,6 +20,8 @@ export function renderCivicsChaseScreen(rootEl, ctx, levelId, monsterObj, openin
 
   const needed = level.questionsNeeded || 5;
   let solved = 0, errors = 0, streak = 0, startedAt = Date.now(), finished = false, caughtState = false, rafId = null;
+  const WRONG_ANSWER_PENALTY_PCT = 10;
+  let targetPenaltyPct = 0, displayPenaltyPct = 0, lungeUntil = 0, lastFrameTs = 0;
   let currentQ = generateCivicsQuestion(level.id);
 
   function getPaceSec() {
@@ -29,10 +31,10 @@ export function renderCivicsChaseScreen(rootEl, ctx, levelId, monsterObj, openin
   function getRace() {
     const runnerPct = Math.min(100, (solved / needed) * 100);
     const elapsed = (Date.now() - startedAt) / 1000;
-    const rawChaser = (elapsed / getPaceSec()) * 100 - 28;
+    const rawChaser = (elapsed / getPaceSec()) * 100 - 28 + displayPenaltyPct;
     const chaserPct = Math.min(100, Math.max(0, rawChaser));
-    const caught = !finished && elapsed > 8 && rawChaser >= runnerPct && runnerPct < 100;
-    return { runnerPct, chaserPct, caught: caughtState || caught };
+    const caught = !finished && (elapsed > 8 || displayPenaltyPct > 0) && rawChaser >= runnerPct && runnerPct < 100;
+    return { runnerPct, rawChaser, chaserPct, caught: caughtState || caught };
   }
 
   function buildHtml() {
@@ -95,7 +97,7 @@ export function renderCivicsChaseScreen(rootEl, ctx, levelId, monsterObj, openin
       if (solved >= needed) handleWin();
       else { currentQ = generateCivicsQuestion(level.id); renderQuestion(); }
     } else {
-      errors++; streak = 0;
+      errors++; targetPenaltyPct += WRONG_ANSWER_PENALTY_PCT; lungeUntil = performance.now() + 450; streak = 0;
       gameAudio.playKeyMiss();
       qHintBox.hidden = false;
       if (btnEl) { btnEl.style.background = "var(--coral)"; btnEl.style.color = "#fff"; setTimeout(() => { btnEl.style.background = ""; btnEl.style.color = ""; }, 320); }
@@ -158,7 +160,13 @@ export function renderCivicsChaseScreen(rootEl, ctx, levelId, monsterObj, openin
   }
 
   function drawArena(ts) {
-    const t = ts / 1000, race = getRace();
+    const t = ts / 1000;
+    const dt = lastFrameTs ? Math.min(0.1, (ts - lastFrameTs) / 1000) : 0.016;
+    lastFrameTs = ts;
+    if (displayPenaltyPct < targetPenaltyPct) {
+      displayPenaltyPct = Math.min(targetPenaltyPct, displayPenaltyPct + dt * 32);
+    }
+    const race = getRace();
     if (!finished && race.caught) handleCaught();
     const W = canvas.width, H = canvas.height, groundY = H - 30;
     gctx.fillStyle = level.palette.floorA; gctx.fillRect(0, 0, W, groundY);
@@ -170,8 +178,14 @@ export function renderCivicsChaseScreen(rootEl, ctx, levelId, monsterObj, openin
     gctx.fillStyle = "#1b2a4a"; gctx.fillRect(finishX, groundY - 76, 5, 76);
     gctx.fillStyle = "#ffd94a"; gctx.fillRect(finishX + 5, groundY - 76, 34, 24);
     drawStarIcon(gctx, finishX + 22, groundY - 64, 9);
-    const heroX = 130 + (finishX - 154) * (race.runnerPct / 100);
-    const chaserX = Math.max(46, heroX - Math.max(24, (race.runnerPct - race.chaserPct) * 5.2 + 78));
+    const startX = 185;
+    const heroX = startX + (finishX - startX - 24) * (race.runnerPct / 100);
+    const gap = Math.max(0, race.runnerPct - race.rawChaser);
+    const chaserX = Math.max(46, heroX - Math.max(22, gap * 3.8 + 26));
+    if (performance.now() < lungeUntil) {
+      gctx.fillStyle = "#ef4444";
+      for (let i = 0; i < 3; i++) gctx.fillRect(chaserX - 54 - i * 8, groundY - 44 + i * 12, 22, 4);
+    }
     drawMonsterSprite(gctx, tpl, chaserX, groundY + 4, monsterObj.isBoss ? 74 : 64, { time: t, chasing: true });
     drawHeroSprite(gctx, hero, heroX, groundY + 4, 66, { time: t, mode: finished && !caughtState ? "cheer" : "run", dir: "right" });
     rafId = requestAnimationFrame(drawArena);
