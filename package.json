@@ -1,0 +1,12 @@
+{
+  "name": "republic-runners",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "8-bit RPG Civics, U.S. History, World Geography, Economics & Personal Finance adventure aligned to C3 & GED Social Studies.",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "build": "node scripts/build.mjs"
+  },
+  "license": "Apache-2.0"
+}
