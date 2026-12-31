@@ -96,7 +96,7 @@ export function renderLessonScreen(rootEl, ctx, levelId) {
     rootEl.querySelector("#btnSkipLesson")?.addEventListener("click", markSeenAndEnterMaze);
     rootEl.querySelector("#btnReadAloud")?.addEventListener("click", () => {
       gameAudio.playClick();
-      gameTts.speak(slide.spoken);
+      gameTts.speak(slide.spoken, { force: true });
     });
     rootEl.querySelector("#btnVoice")?.addEventListener("click", (e) => {
       const st = ctx.toggleVoice();
