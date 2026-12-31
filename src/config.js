@@ -6,5 +6,5 @@ export const GAME_CONFIG = {
   cachePrefix: "rpr-pwa-",
   manifestId: "/republic-runners/",
   defaultFriendlyPace: false,
-  defaultVoiceEnabled: false
+  defaultVoiceEnabled: true
 };
