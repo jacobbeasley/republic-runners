@@ -18,6 +18,7 @@ import { initPwa } from "./pwa.js";
 import { renderProfileScreen } from "./screens/profile-screen.js";
 import { renderWorldMapScreen } from "./screens/world-map-screen.js";
 import { renderMazeScreen } from "./screens/maze-screen.js";
+import { renderLessonScreen } from "./screens/lesson-screen.js";
 import { renderCivicsChaseScreen } from "./screens/civics-chase-screen.js";
 import { renderCutsceneScreen, DAD_SPRITE, MOM_SPRITE } from "./screens/cutscene-screen.js";
 
@@ -233,10 +234,21 @@ const ctx = {
     state = setResumeScene({ screen: "map", profileId: prof.id });
     mount(renderWorldMapScreen);
   },
-  goMaze: (levelId) => {
+  goLesson: (levelId) => {
     const prof = getActiveProfile(state);
     if (!prof) return ctx.goHome();
     const lid = levelId || prof.activeSession?.levelId || LEVELS[0].id;
+    state = setResumeScene({ screen: "lesson", profileId: prof.id, levelId: lid });
+    mount(renderLessonScreen, lid);
+  },
+  goMaze: (levelId, opts = {}) => {
+    const prof = getActiveProfile(state);
+    if (!prof) return ctx.goHome();
+    const lid = levelId || prof.activeSession?.levelId || LEVELS[0].id;
+    const lvState = prof.levels?.[lid];
+    if (!opts.skipLesson && lvState && !lvState.lessonSeen) {
+      return ctx.goLesson(lid);
+    }
     state = setResumeScene({ screen: "maze", profileId: prof.id, levelId: lid });
     mount(renderMazeScreen, lid);
   },
@@ -283,6 +295,11 @@ function boot() {
   if (rs.screen === "cutscene") {
     mount(renderCutsceneScreen, getLevel(rs.levelId || LEVELS[LEVELS.length - 1].id));
     showToast("✓ Restored Victory Celebration!");
+    return;
+  }
+  if (rs.screen === "lesson" && rs.levelId) {
+    mount(renderLessonScreen, rs.levelId);
+    showToast("✓ Resumed your civics lesson!");
     return;
   }
   if (rs.screen === "maze" && rs.levelId) {

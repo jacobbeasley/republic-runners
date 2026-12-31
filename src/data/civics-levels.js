@@ -220,6 +220,231 @@ export const LEVELS = [
   }
 ];
 
+export const LEVEL_LESSONS = {
+  constitution: [
+    {
+      icon: "🏛️",
+      title: "The Three Branches of U.S. Government",
+      bullets: [
+        "Legislative Branch (Congress = House + Senate): WRITES federal laws.",
+        "Executive Branch (President): ENFORCES federal laws and commands the armed forces.",
+        "Judicial Branch (Supreme Court & Federal Courts): INTERPRETS the Constitution and reviews laws."
+      ],
+      spoken: "The three branches of U.S. government! The Legislative Branch, Congress, writes laws. The Executive Branch, the President, enforces laws. And the Judicial Branch, the Supreme Court, interprets the Constitution."
+    },
+    {
+      icon: "⚖️",
+      title: "Checks, Balances & Representation",
+      bullets: [
+        "Separation of Powers ensures no single person or branch holds absolute, unchecked power.",
+        "If the President vetoes a bill, Congress can override the veto with a 2/3 vote in BOTH houses!",
+        "Every state gets 2 Senators (equal representation), while House seats depend on population (counted every 10 years by the Census)."
+      ],
+      spoken: "Checks, balances, and representation! Separation of powers prevents tyranny. Congress can override a presidential veto with a two-thirds vote in both houses. Every state gets two Senators, while House seats are based on population."
+    },
+    {
+      icon: "📜",
+      title: "The Bill of Rights (First 10 Amendments)",
+      bullets: [
+        "Added in 1791 to explicitly protect individual liberties against government overreach.",
+        "1st Amendment: protects freedom of speech, religion, press, assembly, and petition.",
+        "4th Amendment: protects citizens against unreasonable searches and seizures without a warrant!"
+      ],
+      spoken: "The Bill of Rights is the first ten amendments to the Constitution! The First Amendment protects speech, religion, and the press, and the Fourth Amendment protects against unreasonable searches without a warrant."
+    }
+  ],
+  sources: [
+    {
+      icon: "📜",
+      title: "Founding Documents & Popular Sovereignty",
+      bullets: [
+        "Declaration of Independence (1776): 'consent of the governed' means government power comes from the PEOPLE.",
+        "Preamble ('We the People...') establishes popular sovereignty; Magna Carta (1215) introduced the Rule of Law.",
+        "The Federalist Papers (Hamilton, Madison, Jay) were written to persuade states to ratify the Constitution!"
+      ],
+      spoken: "Founding documents and popular sovereignty! Consent of the governed and We the People mean power comes from citizens. Magna Carta established rule of law, and the Federalist Papers urged ratification of the Constitution."
+    },
+    {
+      icon: "🔎",
+      title: "Primary vs. Secondary Sources",
+      bullets: [
+        "Primary Source: created AT THE TIME of an event by an eyewitness (e.g., an 1863 Civil War soldier's diary).",
+        "Secondary Source: analyzes or interprets events AFTERWARD (e.g., a 2018 biography or textbook).",
+        "Historians compare MULTIPLE primary sources to cross-check facts and understand different perspectives!"
+      ],
+      spoken: "Primary versus secondary sources! A primary source is an eyewitness record from the time, like a soldier's diary. A secondary source is written later, like a textbook or biography. Comparing multiple sources gives the clearest picture."
+    },
+    {
+      icon: "🎙️",
+      title: "Speeches & Political Cartoons",
+      bullets: [
+        "Lincoln's Gettysburg Address ('of, by, for the people') reaffirmed democratic self-government.",
+        "Dr. Martin Luther King Jr.'s 'I Have a Dream' speech appealed to America's founding ideals of equality.",
+        "When reading a political cartoon, first identify the cartoonist's point of view, symbols, and historical context!"
+      ],
+      spoken: "Speeches and political cartoons! Lincoln's Gettysburg Address and Dr. King's I Have a Dream speech both appealed to democratic equality. For political cartoons, always examine the symbols, viewpoint, and historical context."
+    }
+  ],
+  history: [
+    {
+      icon: "🗽",
+      title: "Revolution to Constitution (1776–1803)",
+      bullets: [
+        "Colonists protested 'No taxation without representation' because they had no elected voice in British Parliament.",
+        "The Articles of Confederation gave Congress too little power to tax or enforce laws, leading to the 1787 Constitution.",
+        "The Louisiana Purchase (1803) roughly doubled U.S. territory and secured the Mississippi River!"
+      ],
+      spoken: "Revolution to Constitution! Colonists opposed taxes without elected representation. Because the Articles of Confederation were too weak, Americans wrote the Constitution in 1787. In 1803, the Louisiana Purchase doubled U.S. territory."
+    },
+    {
+      icon: "🚂",
+      title: "Civil War, Reconstruction & Industry",
+      bullets: [
+        "13th Amendment (1865): abolished slavery across the United States.",
+        "The Industrial Revolution shifted workers from farms into growing cities with factories and railroads.",
+        "The 19th Amendment (1920) guaranteed women's right to vote nationwide!"
+      ],
+      spoken: "Civil War, Reconstruction, and Industry! The Thirteenth Amendment abolished slavery in 1865. The Industrial Revolution brought factories, railroads, and growing cities, and the Nineteenth Amendment won women's suffrage in 1920."
+    },
+    {
+      icon: "🤝",
+      title: "New Deal, Civil Rights & Cold War",
+      bullets: [
+        "FDR's New Deal (1930s) focused on Relief, Recovery, and Reform to lift America out of the Great Depression.",
+        "Brown v. Board of Education (1954) outlawed school segregation; the 1964 Civil Rights Act banned discrimination.",
+        "The Cold War (1947–1991) was a long rivalry between the democratic United States and the communist Soviet Union."
+      ],
+      spoken: "The New Deal, Civil Rights, and the Cold War! FDR's New Deal fought the Great Depression. Brown versus Board of Education and the 1964 Civil Rights Act outlawed segregation and discrimination, while the Cold War pitted the U.S. against the Soviet Union."
+    }
+  ],
+  geography: [
+    {
+      icon: "🧭",
+      title: "Latitude, Longitude & Map Scales",
+      bullets: [
+        "Latitude ('Lat is Flat') runs horizontally and measures North/South of the Equator.",
+        "Longitude (meridians) runs pole-to-pole and measures East/West of the Prime Meridian.",
+        "A map's Scale Bar converts map inches/cm into real-world miles or kilometers!"
+      ],
+      spoken: "Latitude, longitude, and map scales! Latitude lines run horizontally north and south of the Equator. Longitude runs east and west of the Prime Meridian. Scale bars convert map distances into real miles or kilometers."
+    },
+    {
+      icon: "🌊🏔️",
+      title: "Landforms, Oceans & Waterways",
+      bullets: [
+        "The Atlantic Ocean lies between North America's East Coast and Europe; the Rocky Mountains run down western North America.",
+        "The Panama Canal connects the Atlantic and Pacific Oceans in Central America.",
+        "Major cities historically grew beside rivers and coastlines for fresh water, fertile soil, and trade!"
+      ],
+      spoken: "Landforms, oceans, and waterways! The Atlantic lies between North America and Europe, the Rockies span the West, the Panama Canal links Atlantic and Pacific, and historic cities grew beside rivers for water and trade."
+    },
+    {
+      icon: "☀️🏙️",
+      title: "Climate vs. Weather & Urbanization",
+      bullets: [
+        "Weather is short-term daily conditions; Climate is the long-term average pattern over decades.",
+        "Regions near the Equator stay warm year-round because they receive direct, concentrated sunlight.",
+        "Moving from rural farms into growing cities for jobs is called Urbanization!"
+      ],
+      spoken: "Climate versus weather and urbanization! Weather is daily; climate is the long-term pattern. The Equator is warm from direct sunlight, and moving from farms to cities is called urbanization."
+    }
+  ],
+  economics: [
+    {
+      icon: "📊",
+      title: "Scarcity, Opportunity Cost & Profit",
+      bullets: [
+        "Scarcity: human wants are unlimited, while resources (time, money, materials) are limited.",
+        "Opportunity Cost: the value of the next-best alternative you give up when making a choice.",
+        "Profit = Revenue − Expenses (e.g., $60 revenue − $22 expenses = $38 profit)!"
+      ],
+      spoken: "Scarcity, opportunity cost, and profit! Scarcity forces trade-offs, opportunity cost is the next-best choice you give up, and profit equals revenue minus expenses."
+    },
+    {
+      icon: "📈",
+      title: "Supply, Demand & Market Equilibrium",
+      bullets: [
+        "On a Supply & Demand graph, the intersection point is Equilibrium Price (where supply equals demand).",
+        "High demand + low supply pushes prices UP; high supply + low demand pushes prices DOWN.",
+        "A Tariff is a tax on imported goods; GDP measures a nation's total annual goods and services!"
+      ],
+      spoken: "Supply, demand, and equilibrium! Where supply meets demand is the market equilibrium price. High demand with scarce supply raises prices. Tariffs tax imports, and GDP measures total national production."
+    },
+    {
+      icon: "💰",
+      title: "Saving, Inflation & Investing",
+      bullets: [
+        "Compound Interest grows savings exponentially because you earn interest on BOTH principal AND prior interest.",
+        "Inflation is a general rise in prices over time; spending more than income creates a budget deficit.",
+        "Diversifying investments across many companies lowers risk so one failure won't wipe out savings!"
+      ],
+      spoken: "Saving, inflation, and investing! Compound interest earns interest on previous interest. Inflation means prices rise over time, spending more than income causes a deficit, and diversifying reduces risk."
+    }
+  ],
+  media: [
+    {
+      icon: "📰",
+      title: "Facts, Opinions & Verification",
+      bullets: [
+        "A Fact can be proven true or false with objective evidence; an Opinion expresses personal taste or value.",
+        "Before sharing a surprising headline, verify the original source across multiple reliable outlets (lateral reading).",
+        "Use reverse-image search to check whether a viral photo was recycled from an older event!"
+      ],
+      spoken: "Facts, opinions, and verification! Facts are provable with evidence. Always check original sources across multiple reliable outlets before sharing, and reverse-image search suspicious viral photos."
+    },
+    {
+      icon: "📉",
+      title: "Spotting Bias, Clickbait & Misleading Charts",
+      bullets: [
+        "Watch out for truncated Y-axes (e.g., starting at 98% instead of 0%) that exaggerate tiny differences!",
+        "Confirmation Bias is favoring stories that already match your beliefs; Filter Bubbles show mostly one viewpoint.",
+        "Clickbait uses extreme shock words for ad clicks, and 'Sponsored Content' is paid advertising!"
+      ],
+      spoken: "Spotting bias, clickbait, and misleading charts! Check graph scales so truncated axes don't fool you. Watch out for confirmation bias, algorithm filter bubbles, clickbait headlines, and paid sponsored content."
+    },
+    {
+      icon: "🗽",
+      title: "Balanced Journalism & Free Press",
+      bullets: [
+        "Balanced reporting cites verified evidence, separates facts from opinion, and includes multiple viewpoints.",
+        "The 1st Amendment protects an independent press so citizens stay informed without government censorship!"
+      ],
+      spoken: "Balanced journalism and a free press! Trustworthy reports cite evidence and show multiple viewpoints, and the First Amendment protects an independent press for a healthy democracy."
+    }
+  ],
+  finale: [
+    {
+      icon: "🇺🇸",
+      title: "Constitutional Foundations",
+      bullets: [
+        "The U.S. Constitution is the 'Supreme Law of the Land' (Article VI Supremacy Clause).",
+        "Federalism shares power between the national government and state governments.",
+        "Judicial Review (Marbury v. Madison, 1803) lets the Supreme Court strike down unconstitutional laws!"
+      ],
+      spoken: "Constitutional foundations! The Constitution is the supreme law of the land, federalism divides power between national and state governments, and judicial review lets courts strike down unconstitutional laws."
+    },
+    {
+      icon: "🗳️",
+      title: "Citizenship, Rights & Elections",
+      bullets: [
+        "The 14th Amendment's Equal Protection Clause requires states to apply the law fairly to all people.",
+        "Serving on a jury when summoned is a civic duty required by law; free elections hold leaders accountable.",
+        "In the Electoral College, states cast electoral votes (Senators + Representatives) — 270 of 538 wins the presidency!"
+      ],
+      spoken: "Citizenship, rights, and elections! The Fourteenth Amendment guarantees equal protection, jury duty is a civic responsibility, and a presidential candidate needs 270 electoral votes to win."
+    },
+    {
+      icon: "🌐",
+      title: "Markets, Trade & Monetary Policy",
+      bullets: [
+        "High demand + low supply drives prices up; specialization and voluntary trade benefit both partners (comparative advantage).",
+        "The Federal Reserve adjusts interest rates to promote stable prices (control inflation) and healthy employment!"
+      ],
+      spoken: "Markets, trade, and monetary policy! Specialization and trade create comparative advantage, and the Federal Reserve adjusts interest rates to keep prices stable and employment healthy. Good luck in the Grand Finale!"
+    }
+  ]
+};
+
 export function getLevel(id) {
   return LEVELS.find((l) => l.id === id) || LEVELS[0];
 }

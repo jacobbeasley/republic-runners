@@ -115,6 +115,7 @@ export function renderMazeScreen(rootEl, ctx, levelId) {
         <div class="hud-group">
           <button type="button" class="btn btn-sm" id="btnSaveMenu">💾 Menu</button>
           <button type="button" class="btn btn-sm" id="btnOpenMap">🗺 Map</button>
+          <button type="button" class="btn btn-sm" id="btnOpenLesson">📖 Lesson</button>
           <span class="hud-title">LV.${level.number} ${esc(level.name.toUpperCase())}</span>
         </div>
         <div class="hud-group">
@@ -171,6 +172,7 @@ export function renderMazeScreen(rootEl, ctx, levelId) {
 
   rootEl.querySelector("#btnSaveMenu")?.addEventListener("click", () => { persistPosition(); gameAudio.playSave(); ctx.goHome(); });
   rootEl.querySelector("#btnOpenMap")?.addEventListener("click", () => { persistPosition(); gameAudio.playClick(); ctx.goWorldMap(); });
+  rootEl.querySelector("#btnOpenLesson")?.addEventListener("click", () => { persistPosition(); gameAudio.playClick(); ctx.goLesson(level.id); });
   rootEl.querySelector("#btnMazeVoice")?.addEventListener("click", (e) => {
     const st = ctx.toggleVoice();
     e.currentTarget.textContent = st.settings.voiceEnabled !== false ? "🗣️ON" : "🗣️OFF";
