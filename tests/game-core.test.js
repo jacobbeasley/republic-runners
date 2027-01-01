@@ -42,6 +42,32 @@ test("all 7 Republic Runners worlds have valid mazes, sprites, 10+ quips, hints,
   }
 });
 
+test("each of the 7 Republic Runners worlds has 14 unique questions and inline SVG visuals", () => {
+  const uniqueSvgs = new Set();
+  let totalUnique = 0;
+  for (const lvl of LEVELS) {
+    const prompts = new Set();
+    let svgCount = 0;
+    for (let i = 0; i < 28; i++) {
+      const q = generateCivicsQuestion(lvl.id);
+      assert.ok(q.prompt && q.answer && q.hint);
+      assert.ok(q.choices.includes(q.answer));
+      assert.equal(new Set(q.choices).size, q.choices.length);
+      prompts.add(q.prompt);
+      if (q.svg) {
+        assert.ok(q.svg.includes("<svg") && q.svg.includes("</svg>"), `Invalid SVG in ${lvl.id}`);
+        svgCount++;
+        uniqueSvgs.add(q.svg);
+      }
+    }
+    assert.equal(prompts.size, 14, `${lvl.id} should have 14 unique questions, got ${prompts.size}`);
+    assert.ok(svgCount >= 1, `${lvl.id} should have at least 1 SVG visual question`);
+    totalUnique += prompts.size;
+  }
+  assert.equal(totalUnique, 98);
+  assert.ok(uniqueSvgs.size >= 8, `Expected 8+ distinct inline SVGs, got ${uniqueSvgs.size}`);
+});
+
 test("profile & Hall of Fame storage", () => {
   const mem = makeMemStorage();
   const { profile } = createProfile("Tesca", "tesca", mem, 333);

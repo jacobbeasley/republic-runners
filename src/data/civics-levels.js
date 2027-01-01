@@ -33,6 +33,80 @@ function shuffle(arr) {
   return out;
 }
 
+const SVG_THREE_BRANCHES = `<svg viewBox="0 0 264 115" width="264" height="115" style="background:#fff;border:2px solid #1b2a4a;border-radius:8px;display:block;margin:0 auto;">
+  <text x="132" y="16" text-anchor="middle" font-size="10" font-weight="bold" font-family="monospace" fill="#1b2a4a">U.S. CONSTITUTION (3 BRANCHES)</text>
+  <line x1="132" y1="20" x2="132" y2="34" stroke="#1b2a4a" stroke-width="2"/>
+  <line x1="46" y1="34" x2="218" y2="34" stroke="#1b2a4a" stroke-width="2"/>
+  <line x1="46" y1="34" x2="46" y2="44" stroke="#1b2a4a" stroke-width="2"/>
+  <line x1="132" y1="34" x2="132" y2="44" stroke="#1b2a4a" stroke-width="2"/>
+  <line x1="218" y1="34" x2="218" y2="44" stroke="#1b2a4a" stroke-width="2"/>
+  <rect x="8" y="44" width="76" height="60" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="46" y="60" text-anchor="middle" font-size="8.5" font-weight="bold" font-family="monospace" fill="#1d4ed8">LEGISLATIVE</text>
+  <text x="46" y="75" text-anchor="middle" font-size="8" font-family="monospace">Congress</text>
+  <text x="46" y="92" text-anchor="middle" font-size="8" font-weight="bold" font-family="monospace">Writes Laws</text>
+  <rect x="94" y="44" width="76" height="60" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="132" y="60" text-anchor="middle" font-size="8.5" font-weight="bold" font-family="monospace" fill="#b45309">EXECUTIVE</text>
+  <text x="132" y="75" text-anchor="middle" font-size="8" font-family="monospace">President</text>
+  <text x="132" y="92" text-anchor="middle" font-size="8" font-weight="bold" font-family="monospace">Enforces Laws</text>
+  <rect x="180" y="44" width="76" height="60" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="218" y="60" text-anchor="middle" font-size="8.5" font-weight="bold" font-family="monospace" fill="#15803d">JUDICIAL</text>
+  <text x="218" y="75" text-anchor="middle" font-size="8" font-family="monospace">Supreme Ct.</text>
+  <text x="218" y="92" text-anchor="middle" font-size="8" font-weight="bold" font-family="monospace">Interprets</text>
+</svg>`;
+
+const SVG_CHECKS_BALANCES = `<svg viewBox="0 0 260 120" width="260" height="120" style="background:#fff;border:2px solid #1b2a4a;border-radius:8px;display:block;margin:0 auto;">
+  <polygon points="130,22 44,96 216,96" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3"/>
+  <rect x="86" y="8" width="88" height="24" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="130" y="24" text-anchor="middle" font-size="9" font-weight="bold" font-family="monospace" fill="#1d4ed8">CONGRESS</text>
+  <rect x="10" y="84" width="86" height="26" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="53" y="101" text-anchor="middle" font-size="9" font-weight="bold" font-family="monospace" fill="#b45309">PRESIDENT</text>
+  <rect x="164" y="84" width="86" height="26" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="207" y="101" text-anchor="middle" font-size="8.5" font-weight="bold" font-family="monospace" fill="#15803d">SUPREME CT</text>
+  <text x="64" y="54" text-anchor="middle" font-size="7.5" font-weight="bold" font-family="monospace" fill="#dc2626">Veto / 2/3</text>
+  <text x="196" y="54" text-anchor="middle" font-size="7.5" font-weight="bold" font-family="monospace" fill="#15803d">Judicial Review</text>
+  <text x="130" y="108" text-anchor="middle" font-size="7.5" font-weight="bold" font-family="monospace" fill="#1b2a4a">Appoints Judges</text>
+</svg>`;
+
+const SVG_PRIMARY_PARCHMENT = `<svg viewBox="0 0 250 110" width="250" height="110" style="background:#fef9c3;border:2px solid #92400e;border-radius:8px;display:block;margin:0 auto;">
+  <rect x="8" y="8" width="234" height="94" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="125" y="26" text-anchor="middle" font-size="9.5" font-weight="bold" font-family="serif" fill="#78350f">PRIMARY SOURCE · 1776</text>
+  <text x="125" y="47" text-anchor="middle" font-size="9.5" font-style="italic" font-family="serif" fill="#1b2a4a">"We hold these truths to be self-evident..."</text>
+  <text x="125" y="66" text-anchor="middle" font-size="9.5" font-style="italic" font-family="serif" fill="#1b2a4a">"...consent of the governed."</text>
+  <circle cx="212" cy="82" r="11" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.5"/>
+  <text x="212" y="85" text-anchor="middle" font-size="7" font-weight="bold" font-family="monospace" fill="#fef08a">1776</text>
+  <text x="24" y="87" font-size="8" font-family="monospace" fill="#78350f">Eyewitness Founding Document</text>
+</svg>`;
+
+const SVG_US_TIMELINE = `<svg viewBox="0 0 270 105" width="270" height="105" style="background:#fff;border:2px solid #1b2a4a;border-radius:8px;display:block;margin:0 auto;">
+  <text x="135" y="16" text-anchor="middle" font-size="9.5" font-weight="bold" font-family="monospace" fill="#1b2a4a">U.S. HISTORY TIMELINE</text>
+  <line x1="18" y1="56" x2="252" y2="56" stroke="#1b2a4a" stroke-width="3"/>
+  <circle cx="26" cy="56" r="5" fill="#ef4444"/><text x="26" y="44" text-anchor="middle" font-size="8" font-weight="bold" font-family="monospace">1776</text><text x="26" y="74" text-anchor="middle" font-size="7" font-family="monospace">Decl.</text>
+  <circle cx="70" cy="56" r="5" fill="#f59e0b"/><text x="70" y="44" text-anchor="middle" font-size="8" font-weight="bold" font-family="monospace">1787</text><text x="70" y="74" text-anchor="middle" font-size="7" font-family="monospace">Const.</text>
+  <circle cx="114" cy="56" r="5" fill="#10b981"/><text x="114" y="44" text-anchor="middle" font-size="8" font-weight="bold" font-family="monospace">1803</text><text x="114" y="74" text-anchor="middle" font-size="7" font-family="monospace">LA Pur.</text>
+  <circle cx="158" cy="56" r="5" fill="#3b82f6"/><text x="158" y="44" text-anchor="middle" font-size="8" font-weight="bold" font-family="monospace">1865</text><text x="158" y="74" text-anchor="middle" font-size="7" font-family="monospace">13th Am.</text>
+  <circle cx="202" cy="56" r="5" fill="#8b5cf6"/><text x="202" y="44" text-anchor="middle" font-size="8" font-weight="bold" font-family="monospace">1920</text><text x="202" y="74" text-anchor="middle" font-size="7" font-family="monospace">19th Am.</text>
+  <circle cx="246" cy="56" r="5" fill="#ec4899"/><text x="246" y="44" text-anchor="middle" font-size="8" font-weight="bold" font-family="monospace">1964</text><text x="246" y="74" text-anchor="middle" font-size="7" font-family="monospace">Civ.Rts</text>
+  <text x="135" y="94" text-anchor="middle" font-size="8" font-family="monospace" fill="#475569">Revolution → Constitution → Civil Rights</text>
+</svg>`;
+
+const SVG_WORLD_ATLAS = `<svg viewBox="0 0 260 120" width="260" height="120" style="background:#e0f2fe;border:2px solid #1b2a4a;border-radius:8px;display:block;margin:0 auto;">
+  <line x1="10" y1="68" x2="250" y2="68" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <text x="246" y="64" text-anchor="end" font-size="7.5" font-weight="bold" font-family="monospace" fill="#dc2626">Equator (0° Lat)</text>
+  <line x1="162" y1="10" x2="162" y2="112" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <text x="166" y="20" font-size="7.5" font-weight="bold" font-family="monospace" fill="#1d4ed8">Prime Meridian (0° Lon)</text>
+  <path d="M26,22 L76,20 L84,48 L56,64 L32,48 Z" fill="#86efac" stroke="#15803d" stroke-width="1.5"/>
+  <text x="55" y="44" text-anchor="middle" font-size="7.5" font-weight="bold" font-family="monospace">N. America</text>
+  <path d="M150,24 L196,22 L200,48 L156,50 Z" fill="#fde047" stroke="#b45309" stroke-width="1.5"/>
+  <text x="175" y="40" text-anchor="middle" font-size="7.5" font-weight="bold" font-family="monospace">Europe</text>
+  <text x="118" y="48" text-anchor="middle" font-size="8" font-weight="bold" font-family="monospace" fill="#0369a1">Atlantic</text>
+  <text x="118" y="58" text-anchor="middle" font-size="8" font-weight="bold" font-family="monospace" fill="#0369a1">Ocean</text>
+  <circle cx="30" cy="96" r="14" fill="#fff" stroke="#1b2a4a" stroke-width="1.5"/>
+  <text x="30" y="90" text-anchor="middle" font-size="7.5" font-weight="bold" font-family="monospace" fill="#dc2626">N</text>
+  <text x="30" y="106" text-anchor="middle" font-size="7" font-family="monospace">S</text>
+  <text x="20" y="99" text-anchor="middle" font-size="7" font-family="monospace">W</text>
+  <text x="40" y="99" text-anchor="middle" font-size="7" font-family="monospace">E</text>
+</svg>`;
+
 const SVG_SUPPLY_DEMAND = `<svg viewBox="0 0 210 120" width="210" height="120" style="background:#fff;border:2px solid #1b2a4a;border-radius:8px;display:block;margin:0 auto;">
   <line x1="34" y1="14" x2="34" y2="96" stroke="#1b2a4a" stroke-width="2"/>
   <line x1="34" y1="96" x2="196" y2="96" stroke="#1b2a4a" stroke-width="2"/>
@@ -45,54 +119,109 @@ const SVG_SUPPLY_DEMAND = `<svg viewBox="0 0 210 120" width="210" height="120" s
   <text x="14" y="60" font-size="9" font-family="monospace" transform="rotate(-90 14,60)">Price →</text>
 </svg>`;
 
+const SVG_TRUNCATED_CHART = `<svg viewBox="0 0 240 120" width="240" height="120" style="background:#fff;border:2px solid #dc2626;border-radius:8px;display:block;margin:0 auto;">
+  <text x="120" y="15" text-anchor="middle" font-size="9.5" font-weight="bold" font-family="monospace" fill="#dc2626">⚠ CHECK THE Y-AXIS!</text>
+  <line x1="46" y1="24" x2="46" y2="96" stroke="#1b2a4a" stroke-width="2"/>
+  <line x1="46" y1="96" x2="220" y2="96" stroke="#1b2a4a" stroke-width="2"/>
+  <text x="40" y="30" text-anchor="end" font-size="8.5" font-family="monospace">100%</text>
+  <text x="40" y="62" text-anchor="end" font-size="8.5" font-family="monospace">99%</text>
+  <text x="40" y="96" text-anchor="end" font-size="8.5" font-weight="bold" font-family="monospace" fill="#dc2626">98%!</text>
+  <rect x="74" y="74" width="44" height="22" fill="#94a3b8" stroke="#1b2a4a" stroke-width="1.5"/>
+  <text x="96" y="70" text-anchor="middle" font-size="8.5" font-weight="bold" font-family="monospace">98.5%</text>
+  <text x="96" y="110" text-anchor="middle" font-size="8.5" font-family="monospace">Brand A</text>
+  <rect x="148" y="34" width="44" height="62" fill="#ef4444" stroke="#1b2a4a" stroke-width="1.5"/>
+  <text x="170" y="30" text-anchor="middle" font-size="8.5" font-weight="bold" font-family="monospace">99.5%</text>
+  <text x="170" y="110" text-anchor="middle" font-size="8.5" font-family="monospace">Brand B</text>
+</svg>`;
+
+const SVG_ELECTORAL_MAP = `<svg viewBox="0 0 260 110" width="260" height="110" style="background:#fff;border:2px solid #1b2a4a;border-radius:8px;display:block;margin:0 auto;">
+  <text x="130" y="17" text-anchor="middle" font-size="9.5" font-weight="bold" font-family="monospace" fill="#1b2a4a">ELECTORAL COLLEGE (538 VOTES)</text>
+  <rect x="20" y="32" width="110" height="26" fill="#3b82f6" stroke="#1b2a4a" stroke-width="1.5"/>
+  <rect x="130" y="32" width="110" height="26" fill="#ef4444" stroke="#1b2a4a" stroke-width="1.5"/>
+  <line x1="130" y1="24" x2="130" y2="66" stroke="#1b2a4a" stroke-width="2.5"/>
+  <text x="130" y="79" text-anchor="middle" font-size="9.5" font-weight="bold" font-family="monospace" fill="#b45309">★ 270 TO WIN ★</text>
+  <text x="130" y="98" text-anchor="middle" font-size="8" font-family="monospace" fill="#475569">State Votes = Senators (2) + House Seats</text>
+</svg>`;
+
+const SVG_FEDERALISM_VENN = `<svg viewBox="0 0 260 115" width="260" height="115" style="background:#fff;border:2px solid #1b2a4a;border-radius:8px;display:block;margin:0 auto;">
+  <text x="130" y="14" text-anchor="middle" font-size="9.5" font-weight="bold" font-family="monospace" fill="#1b2a4a">FEDERALISM (SHARED POWER)</text>
+  <circle cx="92" cy="64" r="42" fill="#dbeafe" fill-opacity="0.75" stroke="#2563eb" stroke-width="2"/>
+  <circle cx="168" cy="64" r="42" fill="#dcfce7" fill-opacity="0.75" stroke="#16a34a" stroke-width="2"/>
+  <text x="72" y="54" text-anchor="middle" font-size="8" font-weight="bold" font-family="monospace" fill="#1d4ed8">FEDERAL</text>
+  <text x="72" y="68" text-anchor="middle" font-size="7.5" font-family="monospace">Defense</text>
+  <text x="72" y="79" text-anchor="middle" font-size="7.5" font-family="monospace">Currency</text>
+  <text x="130" y="58" text-anchor="middle" font-size="8" font-weight="bold" font-family="monospace" fill="#7c3aed">SHARED</text>
+  <text x="130" y="71" text-anchor="middle" font-size="7.5" font-family="monospace">Taxes</text>
+  <text x="130" y="82" text-anchor="middle" font-size="7.5" font-family="monospace">Courts</text>
+  <text x="188" y="54" text-anchor="middle" font-size="8" font-weight="bold" font-family="monospace" fill="#15803d">STATES</text>
+  <text x="188" y="68" text-anchor="middle" font-size="7.5" font-family="monospace">Schools</text>
+  <text x="188" y="79" text-anchor="middle" font-size="7.5" font-family="monospace">Licenses</text>
+</svg>`;
+
 const BANKS = {
   constitution: [
-    { prompt: "Which branch of the U.S. government has the power to WRITE federal laws?", answer: "Legislative Branch (Congress)", wrong: ["Executive Branch (President)", "Judicial Branch (Supreme Court)", "State Governors"], hint: "Legislate literally means to make laws (House + Senate)!" },
-    { prompt: "If the President vetoes a bill, how can Congress still pass it using Checks & Balances?", answer: "Override the veto with a 2/3 vote in both houses", wrong: ["Ask the Supreme Court to sign it", "Wait 10 days", "Hold a national coin flip"], hint: "2/3 supermajority in both the House and Senate overrides a veto!" },
+    { prompt: "Which branch of the U.S. government has the power to WRITE federal laws?", svg: SVG_THREE_BRANCHES, answer: "Legislative Branch (Congress)", wrong: ["Executive Branch (President)", "Judicial Branch (Supreme Court)", "State Governors"], hint: "Legislate literally means to make laws (House + Senate)!" },
+    { prompt: "If the President vetoes a bill, how can Congress still pass it using Checks & Balances?", svg: SVG_CHECKS_BALANCES, answer: "Override the veto with a 2/3 vote in both houses", wrong: ["Ask the Supreme Court to sign it", "Wait 10 days", "Hold a national coin flip"], hint: "2/3 supermajority in both the House and Senate overrides a veto!" },
     { prompt: "Which Amendment in the Bill of Rights protects freedom of speech, religion, and the press?", answer: "1st Amendment", wrong: ["4th Amendment", "10th Amendment", "19th Amendment"], hint: "The very FIRST Amendment protects the five core freedoms!" },
-    { prompt: "Which branch of the U.S. government ENFORCES federal laws and commands the armed forces?", answer: "Executive Branch (President)", wrong: ["Legislative Branch", "Judicial Branch", "City Council"], hint: "Execute = carry out and enforce the laws!" },
-    { prompt: "Which branch INTERPRETS the Constitution and decides if laws are constitutional?", answer: "Judicial Branch (Supreme Court & Federal Courts)", wrong: ["Executive Branch", "Legislative Branch", "Cabinet Departments"], hint: "Judges interpret laws and protect constitutional rights!" },
+    { prompt: "Which branch of the U.S. government ENFORCES federal laws and commands the armed forces?", svg: SVG_THREE_BRANCHES, answer: "Executive Branch (President)", wrong: ["Legislative Branch", "Judicial Branch", "City Council"], hint: "Execute = carry out and enforce the laws!" },
+    { prompt: "Which branch INTERPRETS the Constitution and decides if laws are constitutional?", svg: SVG_THREE_BRANCHES, answer: "Judicial Branch (Supreme Court & Federal Courts)", wrong: ["Executive Branch", "Legislative Branch", "Cabinet Departments"], hint: "Judges interpret laws and protect constitutional rights!" },
     { prompt: "How many U.S. Senators represent EACH state regardless of population?", answer: "2 Senators per state (100 total)", wrong: ["1 Senator", "10 Senators", "Based on state land area"], hint: "The Senate gives every state equal representation (2 each)!" },
     { prompt: "What determines how many representatives a state gets in the House of Representatives?", answer: "The state's population (counted every 10 years by the Census)", wrong: ["Each state always gets 2", "The state's geographic size", "How old the state is"], hint: "More populous states have more House seats!" },
     { prompt: "Which Amendment protects citizens against unreasonable searches and seizures without a warrant?", answer: "4th Amendment", wrong: ["1st Amendment", "8th Amendment", "22nd Amendment"], hint: "The 4th Amendment protects your privacy, home, and papers!" },
-    { prompt: "Why did the Framers create SEPARATION OF POWERS across three branches?", answer: "So no single person or branch can hold absolute, unchecked power", wrong: ["To make voting illegal", "To eliminate state governments", "To copy European monarchies"], hint: "Dividing power prevents tyranny!" },
-    { prompt: "What are the first ten amendments to the U.S. Constitution collectively called?", answer: "The Bill of Rights", wrong: ["The Magna Carta", "The Articles of Confederation", "The Federalist Papers"], hint: "Added in 1791 to explicitly guarantee individual liberties!" }
+    { prompt: "Why did the Framers create SEPARATION OF POWERS across three branches?", svg: SVG_CHECKS_BALANCES, answer: "So no single person or branch can hold absolute, unchecked power", wrong: ["To make voting illegal", "To eliminate state governments", "To copy European monarchies"], hint: "Dividing power prevents tyranny!" },
+    { prompt: "What are the first ten amendments to the U.S. Constitution collectively called?", answer: "The Bill of Rights", wrong: ["The Magna Carta", "The Articles of Confederation", "The Federalist Papers"], hint: "Added in 1791 to explicitly guarantee individual liberties!" },
+    { prompt: "How can the Supreme Court check the power of Congress under Checks & Balances?", svg: SVG_CHECKS_BALANCES, answer: "Declare an unconstitutional law invalid (Judicial Review)", wrong: ["Veto bills before voting", "Write replacement taxes", "Fire all Senators"], hint: "Courts strike down laws that violate the Constitution!" },
+    { prompt: "Which Amendment guarantees the right to a speedy, public trial by an impartial jury in criminal cases?", answer: "6th Amendment", wrong: ["1st Amendment", "3rd Amendment", "10th Amendment"], hint: "The 6th Amendment also guarantees the right to legal counsel (a lawyer)!" },
+    { prompt: "Under Article II of the Constitution, who serves as Commander-in-Chief of the U.S. military?", answer: "The President of the United States", wrong: ["The Speaker of the House", "The Chief Justice", "The Senate Majority Leader"], hint: "Civilian control of the military places the President as Commander-in-Chief!" },
+    { prompt: "Which Amendment reserves powers NOT given to the federal government to the states or the people?", answer: "10th Amendment", wrong: ["2nd Amendment", "5th Amendment", "8th Amendment"], hint: "The 10th Amendment is the Bill of Rights cornerstone of Federalism!" }
   ],
   sources: [
-    { prompt: 'Declaration of Independence (1776): "Governments derive their just powers from the consent of the governed." This means:', answer: "Government power comes from the people", wrong: ["Kings rule by birthright", "Only judges can vote", "Taxes should be zero"], hint: '"Consent of the governed" = popular sovereignty (rule by the people)!' },
+    { prompt: 'Declaration of Independence (1776): "Governments derive their just powers from the consent of the governed." This means:', svg: SVG_PRIMARY_PARCHMENT, answer: "Government power comes from the people", wrong: ["Kings rule by birthright", "Only judges can vote", "Taxes should be zero"], hint: '"Consent of the governed" = popular sovereignty (rule by the people)!' },
     { prompt: "Which of the following is a PRIMARY source from the Civil War?", answer: "A diary written by a soldier in 1863", wrong: ["A 2024 history textbook", "A modern documentary film", "An encyclopedia article"], hint: "Primary sources are created AT THE TIME of the event by an eyewitness!" },
     { prompt: 'Gettysburg Address (1863): Lincoln spoke of "government of the people, by the people, for the people" to emphasize:', answer: "Preserving democratic self-government", wrong: ["Expanding overseas colonies", "Ending all elections", "Building railroads"], hint: "Lincoln was reaffirming the core promise of democracy!" },
-    { prompt: 'Preamble to the Constitution: "We the People of the United States..." establishes which principle?', answer: "Popular sovereignty (the people are the source of authority)", wrong: ["Rule by hereditary nobility", "Military dictatorship", "No written laws"], hint: 'Starting with "We the People" places authority in citizens!' },
+    { prompt: 'Preamble to the Constitution: "We the People of the United States..." establishes which principle?', svg: SVG_PRIMARY_PARCHMENT, answer: "Popular sovereignty (the people are the source of authority)", wrong: ["Rule by hereditary nobility", "Military dictatorship", "No written laws"], hint: 'Starting with "We the People" places authority in citizens!' },
     { prompt: "Which of the following is a SECONDARY source about the American Revolution?", answer: "A biography of George Washington written in 2018", wrong: ["Paul Revere's 1775 letter", "The original 1776 Declaration", "A soldier's 1777 journal"], hint: "Secondary sources analyze and interpret events AFTER they happened!" },
     { prompt: "Why were the Federalist Papers (1787–1788) written by Hamilton, Madison, and Jay?", answer: "To persuade states to ratify the new U.S. Constitution", wrong: ["To declare war on Spain", "To invent the telegraph", "To ban newspapers"], hint: "They explained how the Constitution's checks and balances would work!" },
     { prompt: "In 1215, England's Magna Carta introduced what landmark idea later echoed in the U.S. Constitution?", answer: "Rule of law—even the king must obey the law", wrong: ["Universal internet access", "Paper currency", "Space exploration"], hint: "Magna Carta limited royal power and protected due process!" },
     { prompt: "When analyzing a historical political cartoon, what should you identify FIRST?", answer: "The cartoonist's point of view, symbols, and historical context", wrong: ["The price of ink", "How many words rhyme", "Whether it uses color"], hint: "Political cartoons use exaggeration and symbols to argue a viewpoint!" },
     { prompt: 'Martin Luther King Jr.\'s "I Have a Dream" speech (1963) appealed directly to:', answer: "America's founding ideals of equality and freedom for all", wrong: ["Ending the Constitution", "Closing public schools", "Lowering speed limits"], hint: "He called the Declaration of Independence a 'promissory note' for all citizens!" },
-    { prompt: "Why do historians compare MULTIPLE primary sources about the same event?", answer: "To cross-check facts and understand different eyewitness perspectives", wrong: ["Because one source is always illegible", "To make books heavier", "To avoid reading dates"], hint: "Every eyewitness has a limited angle—corroboration gives the full picture!" }
+    { prompt: "Why do historians compare MULTIPLE primary sources about the same event?", answer: "To cross-check facts and understand different eyewitness perspectives", wrong: ["Because one source is always illegible", "To make books heavier", "To avoid reading dates"], hint: "Every eyewitness has a limited angle—corroboration gives the full picture!" },
+    { prompt: "A historian reads a 1920 newspaper editorial written the day the 19th Amendment passed. What kind of source is it?", answer: "A primary source showing contemporary public opinion", wrong: ["A secondary encyclopedia", "A modern fictional novel", "An archaeological fossil"], hint: "Newspapers published at the time of an event are valuable primary sources!" },
+    { prompt: "What did President Abraham Lincoln's Emancipation Proclamation (1863) declare?", answer: "That enslaved people in rebelling Confederate states were free", wrong: ["The end of World War I", "The Louisiana Purchase", "Women's suffrage nationwide"], hint: "It transformed the Civil War into a decisive fight for freedom!" },
+    { prompt: "Why is checking the DATE and AUTHOR of a historical document essential when reading a primary source?", answer: "It reveals the author's perspective, purpose, and historical context", wrong: ["To count the number of syllables", "Because older ink is always wrong", "To ignore the main message"], hint: "Sourcing (who wrote it, when, and why) unlocks deeper meaning!" },
+    { prompt: "Which 1620 agreement signed by Pilgrims aboard ship established an early model of self-government?", answer: "The Mayflower Compact", wrong: ["The Treaty of Paris", "The Monroe Doctrine", "The Bill of Rights"], hint: "Signers agreed to form a 'civil body politic' and obey fair laws together!" }
   ],
   history: [
     { prompt: "Why did American colonists protest 'No taxation without representation' before 1776?", answer: "Britain taxed them even though colonists had no elected voice in Parliament", wrong: ["They refused to use paper money", "They wanted higher tariffs", "They had no ships"], hint: "They wanted elected representatives to approve taxes!" },
-    { prompt: "What major change did the 13th Amendment (1865) achieve after the Civil War?", answer: "Abolished slavery across the United States", wrong: ["Created the Supreme Court", "Started the Space Race", "Lowered the voting age to 18"], hint: "13th = Freedom from slavery, 14th = Equal citizenship, 15th = Voting rights!" },
+    { prompt: "What major change did the 13th Amendment (1865) achieve after the Civil War?", svg: SVG_US_TIMELINE, answer: "Abolished slavery across the United States", wrong: ["Created the Supreme Court", "Started the Space Race", "Lowered the voting age to 18"], hint: "13th = Freedom from slavery, 14th = Equal citizenship, 15th = Voting rights!" },
     { prompt: "What was the main goal of the 1964 Civil Rights Act?", answer: "Outlaw discrimination based on race, color, religion, sex, or national origin", wrong: ["Start the Louisiana Purchase", "Build the Panama Canal", "End Prohibition"], hint: "A landmark victory of the Civil Rights Movement!" },
-    { prompt: "How did the Louisiana Purchase (1803) transform the young United States?", answer: "It roughly doubled U.S. territory and secured the Mississippi River", wrong: ["It ended World War I", "It created the Bill of Rights", "It built the Erie Canal"], hint: "President Jefferson bought the vast territory from France for $15 million!" },
+    { prompt: "How did the Louisiana Purchase (1803) transform the young United States?", svg: SVG_US_TIMELINE, answer: "It roughly doubled U.S. territory and secured the Mississippi River", wrong: ["It ended World War I", "It created the Bill of Rights", "It built the Erie Canal"], hint: "President Jefferson bought the vast territory from France for $15 million!" },
     { prompt: "What major right did the 19th Amendment (1920) guarantee nationwide?", answer: "Women's right to vote (women's suffrage)", wrong: ["Freedom of speech", "Abolition of poll taxes", "18-year-old voting"], hint: "Decades of advocacy by suffragists won the 19th Amendment!" },
     { prompt: "What was the primary goal of President Franklin D. Roosevelt's New Deal in the 1930s?", answer: "Relief, recovery, and reform to lift America out of the Great Depression", wrong: ["To colonize Mars", "To start the Gold Rush", "To end all railroads"], hint: "New Deal programs created jobs, bank insurance (FDIC), and Social Security!" },
     { prompt: "What did the Supreme Court rule in Brown v. Board of Education (1954)?", answer: "Racial segregation in public schools is unconstitutional", wrong: ["States can print their own coins", "Schools cannot have libraries", "Voting is optional"], hint: 'It overturned "separate but equal" in public education!' },
     { prompt: "How did the Industrial Revolution of the 1800s change daily life in America?", answer: "Factories, railroads, and machines shifted workers from farms to growing cities", wrong: ["Everyone moved back to hunting", "All factories closed", "Telegraphs were banned"], hint: "Mechanization and rail transport sparked rapid urbanization!" },
     { prompt: "Why did the United States replace the Articles of Confederation with the Constitution in 1787?", answer: "The Articles gave the national government too little power to tax or enforce laws", wrong: ["The Articles gave the President too much power", "There were too many states", "They lost the paper"], hint: "Under the Articles, Congress couldn't even levy taxes or regulate interstate trade!" },
-    { prompt: "What was the Cold War (1947–1991) primarily a rivalry between?", answer: "The United States (democratic/capitalist) and the Soviet Union (communist)", wrong: ["Spain and Portugal", "Rome and Carthage", "North and South America"], hint: "It was a decades-long ideological, economic, and space-race standoff!" }
+    { prompt: "What was the Cold War (1947–1991) primarily a rivalry between?", answer: "The United States (democratic/capitalist) and the Soviet Union (communist)", wrong: ["Spain and Portugal", "Rome and Carthage", "North and South America"], hint: "It was a decades-long ideological, economic, and space-race standoff!" },
+    { prompt: "According to the U.S. History Timeline, which landmark event occurred in 1803?", svg: SVG_US_TIMELINE, answer: "The Louisiana Purchase", wrong: ["The 13th Amendment", "The Civil Rights Act", "The Declaration of Independence"], hint: "Look at the green dot on the timeline at 1803!" },
+    { prompt: "What event in December 1941 directly led the United States to enter World War II?", answer: "The attack on Pearl Harbor", wrong: ["The Boston Tea Party", "The Moon landing", "The Louisiana Purchase"], hint: "President Roosevelt called December 7, 1941 'a date which will live in infamy'!" },
+    { prompt: "What did the 15th Amendment (1870) prohibit states from doing?", answer: "Denying the right to vote based on race, color, or previous servitude", wrong: ["Building public railroads", "Collecting state sales tax", "Electing state governors"], hint: "The 15th Amendment was the third Reconstruction Amendment protecting voting rights!" },
+    { prompt: "What was the main purpose of the Marshall Plan (1948) after World War II?", answer: "Provide U.S. economic aid to help rebuild Western Europe", wrong: ["Build the Panama Canal", "Abolish state legislatures", "Explore Antarctica"], hint: "Rebuilding war-torn Europe strengthened democratic allies and global trade!" }
   ],
   geography: [
-    { prompt: "Lines of LATITUDE (like the Equator) run horizontally and measure distance:", answer: "North or South of the Equator", wrong: ["East or West of the Prime Meridian", "Above sea level", "Between time zones"], hint: "Remember 'Lat is Flat' — like ladder rungs climbing North & South!" },
+    { prompt: "Lines of LATITUDE (like the Equator) run horizontally and measure distance:", svg: SVG_WORLD_ATLAS, answer: "North or South of the Equator", wrong: ["East or West of the Prime Meridian", "Above sea level", "Between time zones"], hint: "Remember 'Lat is Flat' — like ladder rungs climbing North & South!" },
     { prompt: "Why have major human cities historically grown right beside rivers and coastlines?", answer: "Fresh water, fertile farmland, and easier trade/transportation", wrong: ["To avoid sunlight", "Because mountains have no air", "To stay far from fish"], hint: "Rivers provided drinking water, irrigation, and shipping highways!" },
-    { prompt: "Which ocean lies between the East Coast of North America and Europe?", answer: "Atlantic Ocean", wrong: ["Pacific Ocean", "Indian Ocean", "Arctic Ocean"], hint: "The Mayflower crossed the Atlantic Ocean!" },
-    { prompt: "Lines of LONGITUDE (meridians) run from pole to pole and measure distance:", answer: "East or West of the Prime Meridian", wrong: ["North or South of the Equator", "Below ocean depth", "Rainfall per year"], hint: "Longitude lines are LONG vertical arcs that also organize world time zones!" },
+    { prompt: "Which ocean lies between the East Coast of North America and Europe?", svg: SVG_WORLD_ATLAS, answer: "Atlantic Ocean", wrong: ["Pacific Ocean", "Indian Ocean", "Arctic Ocean"], hint: "The Mayflower crossed the Atlantic Ocean!" },
+    { prompt: "Lines of LONGITUDE (meridians) run from pole to pole and measure distance:", svg: SVG_WORLD_ATLAS, answer: "East or West of the Prime Meridian", wrong: ["North or South of the Equator", "Below ocean depth", "Rainfall per year"], hint: "Longitude lines are LONG vertical arcs that also organize world time zones!" },
     { prompt: "What is the main difference between WEATHER and CLIMATE?", answer: "Weather is short-term daily conditions; climate is the long-term average pattern", wrong: ["Climate only happens in summer", "Weather only happens indoors", "They are identical"], hint: "Climate is what you expect over decades; weather is what you wear today!" },
     { prompt: "Which massive mountain range stretches down the western side of North America?", answer: "The Rocky Mountains", wrong: ["The Himalayas", "The Alps", "The Andes"], hint: "The Rockies run from Canada all the way through New Mexico!" },
     { prompt: "How does a map's SCALE BAR help a traveler?", answer: "It converts inches/centimeters on the map into real-world miles or kilometers", wrong: ["It shows who lives in each town", "It measures wind speed", "It points to the Moon"], hint: "Without a scale, you wouldn't know if two cities are 5 miles or 500 miles apart!" },
     { prompt: "Why are regions near the Equator generally warm year-round?", answer: "They receive direct, concentrated sunlight throughout the entire year", wrong: ["They are closer to volcanoes", "They have no oceans", "Wind never blows there"], hint: "Direct overhead sunlight heats the tropics much more than slanted polar rays!" },
     { prompt: "Which man-made waterway connects the Atlantic and Pacific Oceans in Central America?", answer: "The Panama Canal", wrong: ["The Suez Canal", "The Grand Canyon", "The Mississippi River"], hint: "Opened in 1914, it saved ships a massive voyage around South America!" },
-    { prompt: "Moving from rural farms into rapidly growing cities in search of jobs is called:", answer: "Urbanization", wrong: ["Glaciation", "Photosynthesis", "Isolation"], hint: "Urban = city! Industrial growth drove worldwide urbanization!" }
+    { prompt: "Moving from rural farms into rapidly growing cities in search of jobs is called:", answer: "Urbanization", wrong: ["Glaciation", "Photosynthesis", "Isolation"], hint: "Urban = city! Industrial growth drove worldwide urbanization!" },
+    { prompt: "Looking at the World Atlas diagram, what is the 0° line of LONGITUDE running vertically?", svg: SVG_WORLD_ATLAS, answer: "The Prime Meridian", wrong: ["The Equator", "The Tropic of Cancer", "The Arctic Circle"], hint: "The Prime Meridian passes through Greenwich, England at 0° longitude!" },
+    { prompt: "Which ocean is the LARGEST and deepest on Earth, bordering the West Coast of North America?", answer: "Pacific Ocean", wrong: ["Atlantic Ocean", "Arctic Ocean", "Indian Ocean"], hint: "The Pacific Ocean covers nearly one-third of Earth's entire surface!" },
+    { prompt: "What is a 'rain shadow' created by a tall mountain range?", answer: "A dry region on the downwind side because mountains block moist air", wrong: ["A shadow cast by thunderclouds at noon", "A tropical rainforest valley", "An underground river"], hint: "Moist air cools and drops rain on the windward slope, leaving dry air behind the peak!" },
+    { prompt: "Which imaginary line at 0° LATITUDE divides Earth into the Northern and Southern Hemispheres?", answer: "The Equator", wrong: ["The Prime Meridian", "The International Date Line", "The Mason-Dixon Line"], hint: "Equator sounds like 'equal'—it splits Earth into equal north and south halves!" }
   ],
   economics: [
     { prompt: "On the Supply & Demand graph, what does the blue intersection dot represent?", svg: SVG_SUPPLY_DEMAND, answer: "Equilibrium price (where supply equals demand)", wrong: ["A severe shortage", "Inflation rate", "Federal tax rate"], hint: "Where the green Supply and red Demand lines cross = Market Equilibrium!" },
@@ -104,11 +233,15 @@ const BANKS = {
     { prompt: "What does GDP (Gross Domestic Product) measure?", answer: "The total value of all final goods and services produced inside a country in a year", wrong: ["A country's land area", "The number of voters", "Average rainfall"], hint: "GDP is a key yardstick for the size and health of a nation's economy!" },
     { prompt: "Why is DIVERSIFYING investments (spreading money across many companies) smarter than buying just one stock?", answer: "It lowers risk so one failing company won't wipe out your savings", wrong: ["It guarantees 1,000% profit overnight", "It eliminates all math", "Banks require it by law"], hint: "Don't put all your eggs in one basket!" },
     { prompt: "A tax placed on imported goods from another country is called a:", answer: "Tariff", wrong: ["Dividend", "Coupon", "Subsidy"], hint: "Tariffs raise the price of foreign imports to protect domestic producers or raise revenue!" },
-    { prompt: "What happens when a government or household spends MORE money than it takes in?", answer: "A budget deficit (requiring borrowing)", wrong: ["A budget surplus", "Zero opportunity cost", "Instant deflation"], hint: "Spending > Income = Deficit; Income > Spending = Surplus!" }
+    { prompt: "What happens when a government or household spends MORE money than it takes in?", answer: "A budget deficit (requiring borrowing)", wrong: ["A budget surplus", "Zero opportunity cost", "Instant deflation"], hint: "Spending > Income = Deficit; Income > Spending = Surplus!" },
+    { prompt: "What is the main difference between a DEBIT card and a CREDIT card?", answer: "A debit card spends money directly from your checking account; a credit card borrows money you must repay", wrong: ["Debit cards charge 30% interest daily", "Credit cards never need to be repaid", "They work identically"], hint: "Debit = your own money now; Credit = a short-term loan!" },
+    { prompt: "What is an EMERGENCY FUND in personal finance?", answer: "Cash savings set aside to cover unexpected expenses without going into debt", wrong: ["A high-risk lottery ticket", "Money spent on vacations", "A business tariff"], hint: "Keeping 3–6 months of essentials saved protects you from surprise bills!" },
+    { prompt: "When a single company controls an entire market with no competition, economists call it a:", answer: "Monopoly", wrong: ["Democracy", "Surplus", "Tariff"], hint: "Mono- means 'one'—one seller controlling the whole market!" },
+    { prompt: "According to the Law of Demand shown on the red curve, if a snack's price rises sharply, quantity demanded usually:", svg: SVG_SUPPLY_DEMAND, answer: "Decreases (fewer shoppers buy it)", wrong: ["Triples automatically", "Stays frozen forever", "Turns negative"], hint: "Higher prices discourage buyers, moving left along the red Demand curve!" }
   ],
   media: [
     { prompt: "Which statement is a verifiable FACT rather than an opinion?", answer: "The U.S. Constitution was ratified in 1788.", wrong: ["History is the most exciting school subject.", "Summer is better than winter.", "Pizza tastes way better than burgers."], hint: "Facts can be proven true or false with objective evidence!" },
-    { prompt: "A news chart starts its Y-axis at 98% instead of 0%, making a tiny 1% difference look huge. This is:", answer: "A misleading/truncated graph", wrong: ["A primary source", "Checks and balances", "An unbiased control"], hint: "Always check the Y-axis scale before trusting a dramatic-looking chart!" },
+    { prompt: "This news chart starts its Y-axis at 98% instead of 0%, making a tiny 1% gap look huge. This is:", svg: SVG_TRUNCATED_CHART, answer: "A misleading/truncated graph", wrong: ["A primary source", "Checks and balances", "An unbiased control"], hint: "Always check the Y-axis scale before trusting a dramatic-looking chart!" },
     { prompt: "Before sharing a surprising headline online, what is the smartest fact-checking step?", answer: "Check the original source and verify across multiple reliable outlets", wrong: ["Share it immediately if it has lots of likes", "Only read the headline", "Assume caps-lock means it's true"], hint: "Lateral reading across trustworthy sources catches misinformation!" },
     { prompt: "What is CONFIRMATION BIAS when reading news?", answer: "Favoring information that already agrees with what you believe while ignoring contrary facts", wrong: ["Double-checking a receipt", "Reading two newspapers", "Asking a librarian"], hint: "Good critical thinkers actively seek evidence from multiple sides!" },
     { prompt: "An article labeled 'SPONSORED CONTENT' on a news site means:", answer: "A company paid to place it as advertising, not independent journalism", wrong: ["It won a Pulitzer Prize", "It is an official government law", "It was peer-reviewed by scientists"], hint: "Always notice who funded a piece of media!" },
@@ -116,19 +249,27 @@ const BANKS = {
     { prompt: "What makes a news report BALANCED and objective?", answer: "It cites verified evidence, separates facts from opinion, and includes multiple viewpoints", wrong: ["It uses all-caps exclamation marks", "It hides its sources", "It only quotes one anonymous comment"], hint: "Look for named sources, verifiable data, and fair representation!" },
     { prompt: "What is a 'filter bubble' or 'echo chamber' on social media?", answer: "Algorithms showing mostly posts you already agree with, hiding other perspectives", wrong: ["A literal glass dome", "A free fact-checking tool", "A library reading room"], hint: "Algorithms optimize for engagement, so intentionally read diverse reliable sources!" },
     { prompt: "If a viral photo claims to show a flood 'happening today,' how can you verify it?", answer: "Run a reverse-image search to check when and where the photo was actually taken", wrong: ["Count the number of emojis", "Zoom in on the clouds", "Assume viral posts are always live"], hint: "Old photos are frequently recycled with false captions!" },
-    { prompt: "Why is a free, independent press protected by the 1st Amendment?", answer: "So journalists can investigate issues and inform citizens without government censorship", wrong: ["So newspapers are always free of charge", "So ads have no rules", "To replace Congress"], hint: "An informed public is essential for a healthy democracy!" }
+    { prompt: "Why is a free, independent press protected by the 1st Amendment?", answer: "So journalists can investigate issues and inform citizens without government censorship", wrong: ["So newspapers are always free of charge", "So ads have no rules", "To replace Congress"], hint: "An informed public is essential for a healthy democracy!" },
+    { prompt: "Why should you check the 'About' page and funding of an unfamiliar news website?", answer: "To evaluate its credibility, expertise, and possible bias or conflicts of interest", wrong: ["To see its font size", "Because every website is a government agency", "To count its banner ads"], hint: "Knowing who runs and funds a site helps you judge trustworthiness!" },
+    { prompt: "What is SATIRE in media (such as a parody news website)?", answer: "Humor or exaggeration meant to poke fun at issues—not literal factual reporting", wrong: ["An official court ruling", "A peer-reviewed census", "A breaking weather alert"], hint: "Always check if a wild headline comes from a satire/parody outlet before sharing!" },
+    { prompt: "What is the key difference between MISINFORMATION and DISINFORMATION?", answer: "Misinformation is false info shared by mistake; disinformation is deliberately created to deceive", wrong: ["They are both verified facts", "Disinformation only appears in textbooks", "Misinformation is always illegal"], hint: "Dis-information involves deliberate intent to mislead!" },
+    { prompt: "When a viral post quotes a dramatic statistic without citing the study or sample size, a smart reader should:", answer: "Look up the original data and check how the study was conducted", wrong: ["Repost it immediately", "Assume big numbers are always true", "Delete all graphs"], hint: "Missing sources are a major red flag—always trace claims to the original data!" }
   ],
   finale: [
-    { prompt: "Under FEDERALISM, power in the United States is shared between:", answer: "The national (federal) government and state governments", wrong: ["Only the President and mayors", "Foreign kings and Congress", "Banks and newspapers"], hint: "Federalism divides authority between Washington D.C. and the 50 states!" },
-    { prompt: "If consumer DEMAND for a popular console skyrockets while SUPPLY stays tiny, what usually happens to the price?", answer: "The price rises", wrong: ["The price drops to zero", "Supply instantly triples overnight", "Taxes become illegal"], hint: "High demand + low supply drives prices up!" },
-    { prompt: "Which constitutional principle gives the Supreme Court the power to strike down an unconstitutional law?", answer: "Judicial Review (Marbury v. Madison)", wrong: ["Executive Veto", "Filibuster", "Electoral College"], hint: "Established in 1803, Judicial Review lets courts review laws against the Constitution!" },
+    { prompt: "Under FEDERALISM, power in the United States is shared between:", svg: SVG_FEDERALISM_VENN, answer: "The national (federal) government and state governments", wrong: ["Only the President and mayors", "Foreign kings and Congress", "Banks and newspapers"], hint: "Federalism divides authority between Washington D.C. and the 50 states!" },
+    { prompt: "If consumer DEMAND for a popular console skyrockets while SUPPLY stays tiny, what usually happens to the price?", svg: SVG_SUPPLY_DEMAND, answer: "The price rises", wrong: ["The price drops to zero", "Supply instantly triples overnight", "Taxes become illegal"], hint: "High demand + low supply drives prices up!" },
+    { prompt: "Which constitutional principle gives the Supreme Court the power to strike down an unconstitutional law?", svg: SVG_CHECKS_BALANCES, answer: "Judicial Review (Marbury v. Madison)", wrong: ["Executive Veto", "Filibuster", "Electoral College"], hint: "Established in 1803, Judicial Review lets courts review laws against the Constitution!" },
     { prompt: "Which civic duty is REQUIRED by law for eligible U.S. citizens when summoned?", answer: "Serving on a jury", wrong: ["Running for Senate", "Writing a newspaper column", "Joining a political party"], hint: "Jury duty guarantees citizens a fair trial by their peers!" },
     { prompt: "What does the 14th Amendment's 'Equal Protection Clause' guarantee?", answer: "States must apply the law fairly and equally to all people", wrong: ["Every state must have the same weather", "No state can build highways", "Only federal courts exist"], hint: "The 14th Amendment is a cornerstone of U.S. civil rights!" },
     { prompt: "When a country specializes in goods it produces efficiently and trades with others, both countries generally:", answer: "Gain access to more goods at lower cost (comparative advantage)", wrong: ["Lose all their jobs", "Run out of currency", "Stop producing food"], hint: "Specialization and voluntary trade expand total wealth!" },
     { prompt: "Which document serves as the 'Supreme Law of the Land' in the United States?", answer: "The U.S. Constitution", wrong: ["The Mayflower Compact", "A state driver's handbook", "The Gettysburg Address"], hint: "Article VI's Supremacy Clause makes the Constitution the highest law!" },
     { prompt: "In a representative democracy (republic), how do citizens hold elected leaders accountable?", answer: "Through free, regular elections, petitions, and peaceful civic participation", wrong: ["By waiting for a monarch", "By banning public debate", "Leaders serve for life without votes"], hint: "Voting and active citizenship keep representatives accountable!" },
     { prompt: "Why does the Federal Reserve adjust interest rates?", answer: "To promote stable prices (control inflation) and healthy employment", wrong: ["To pass criminal laws", "To draw state borders", "To count the Census"], hint: "Higher rates cool inflation; lower rates encourage borrowing and growth!" },
-    { prompt: "What is the main purpose of the Electoral College in U.S. presidential elections?", answer: "Each state casts electoral votes (equal to its Senators + Representatives) to elect the President", wrong: ["To grade college essays", "To appoint local sheriffs", "To write state budgets"], hint: "A candidate needs at least 270 of 538 electoral votes to win!" }
+    { prompt: "What is the main purpose of the Electoral College in U.S. presidential elections?", svg: SVG_ELECTORAL_MAP, answer: "Each state casts electoral votes (equal to its Senators + Representatives) to elect the President", wrong: ["To grade college essays", "To appoint local sheriffs", "To write state budgets"], hint: "A candidate needs at least 270 of 538 electoral votes to win!" },
+    { prompt: "In the Federalism diagram, which power is SHARED (concurrent) by both federal and state governments?", svg: SVG_FEDERALISM_VENN, answer: "Collecting taxes and running court systems", wrong: ["Printing U.S. currency", "Declaring war on foreign nations", "Issuing state driver's licenses alone"], hint: "Look in the overlapping purple center of the Venn diagram!" },
+    { prompt: "What right did the 26th Amendment (1971) guarantee nationwide?", answer: "The right for citizens to vote starting at age 18", wrong: ["Free college tuition", "Term limits for Supreme Court justices", "Abolition of income taxes"], hint: "Passed during the Vietnam War era: 'Old enough to fight, old enough to vote!'" },
+    { prompt: "What is DUE PROCESS of law (protected by the 5th and 14th Amendments)?", answer: "Government must follow fair, established legal procedures before depriving anyone of life, liberty, or property", wrong: ["Laws change every Tuesday", "Taxes are optional", "Police never need warrants"], hint: "Due process guarantees fairness and notice in every legal proceeding!" },
+    { prompt: "In a market economy, how does healthy COMPETITION among businesses benefit consumers?", answer: "It encourages lower prices, higher quality, and innovation", wrong: ["It removes all product choices", "It forces prices to double", "It bans advertising"], hint: "Businesses compete for customers by offering better value and new ideas!" }
   ]
 };
 

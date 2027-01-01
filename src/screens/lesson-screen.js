@@ -131,6 +131,7 @@ export function renderLessonScreen(rootEl, ctx, levelId) {
 
   function onKeyDown(e) {
     if (e.key === "ArrowRight" || e.key === "Enter") {
+      if (e.key === "Enter" && document.activeElement?.tagName === "BUTTON" && document.activeElement.id !== "btnNextSlide") return;
       e.preventDefault();
       if (idx === slides.length - 1) markSeenAndEnterMaze();
       else { gameAudio.playClick(); idx += 1; render(); }

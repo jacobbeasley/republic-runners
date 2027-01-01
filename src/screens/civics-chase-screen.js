@@ -131,6 +131,7 @@ export function renderCivicsChaseScreen(rootEl, ctx, levelId, monsterObj, openin
     const cr = canvas.getBoundingClientRect(), sr = hudStarCounter.getBoundingClientRect();
     for (let i = 0; i < rewardStars; i++) setTimeout(() => launchFlyingStar(cr.left + cr.width * 0.8, cr.top + cr.height * 0.5, sr.left + sr.width / 2, sr.top + sr.height / 2, () => { hudStarCounter.textContent = `★ ${ctx.getActiveProfile()?.totalStars ?? newTotal}`; }), i * 180);
     const defeatQuip = tpl.defeatQuips[Math.floor(Math.random() * tpl.defeatQuips.length)];
+    gameTts.speak(`Motion passed! ${defeatQuip}`);
     const modalRoot = document.getElementById("modalRoot");
     modalRoot.innerHTML = `
       <div class="modal-backdrop"><div class="modal-card" style="text-align:center;">
@@ -140,7 +141,9 @@ export function renderCivicsChaseScreen(rootEl, ctx, levelId, monsterObj, openin
         <div class="modal-actions" style="justify-content:center;"><button type="button" class="btn btn-primary" id="btnBackToMaze" style="font-size:15px;">▶ BACK TO MAZE</button></div>
       </div></div>
     `;
-    modalRoot.querySelector("#btnBackToMaze")?.addEventListener("click", () => { gameAudio.playClick(); modalRoot.innerHTML = ""; ctx.goMaze(level.id); });
+    const backBtn = modalRoot.querySelector("#btnBackToMaze");
+    backBtn?.addEventListener("click", () => { gameAudio.playClick(); modalRoot.innerHTML = ""; ctx.goMaze(level.id); });
+    setTimeout(() => backBtn?.focus(), 40);
   }
 
   function handleCaught() {
@@ -149,20 +152,25 @@ export function renderCivicsChaseScreen(rootEl, ctx, levelId, monsterObj, openin
     updateProfile(profile.id, (p) => { p.hearts = Math.max(0, (p.hearts ?? MAX_HEARTS) - 1); rem = p.hearts; });
     ctx.refreshState();
     hudHearts.textContent = "❤️".repeat(rem) || "💔";
+    const gag = `${monsterObj.name} read a 400-page hamburger bill out loud!`;
+    gameTts.speak(`Filibuster catch! ${gag}`);
     const modalRoot = document.getElementById("modalRoot");
     modalRoot.innerHTML = `
       <div class="modal-backdrop"><div class="modal-card" style="text-align:center;">
         <h2 style="font-family:var(--font-mono);color:var(--coral);margin:0 0 6px;">🏛️ FILIBUSTER CATCH! 🏛️</h2>
-        <p style="font-size:13.5px;color:var(--ink-muted);margin:0 0 10px;">${esc(monsterObj.name)} read a 400-page hamburger bill out loud!</p>
+        <p style="font-size:13.5px;color:var(--ink-muted);margin:0 0 10px;">${esc(gag)}</p>
         <div class="pixel-panel-soft" style="padding:10px;font-family:var(--font-mono);font-size:14px;font-weight:900;margin-bottom:12px;">HEARTS LEFT: ${"❤️".repeat(rem) || "💔 NONE"}</div>
         <div class="modal-actions" style="justify-content:center;">
           ${rem > 0 ? `<button type="button" class="btn btn-primary" id="btnRetryChase">🔄 TRY AGAIN!</button><button type="button" class="btn" id="btnFleeMaze">🗺 Back to Maze</button>` : `<button type="button" class="btn btn-gold" id="btnEnterHof">🏆 ENTER HALL OF FAME</button>`}
         </div>
       </div></div>
     `;
-    modalRoot.querySelector("#btnRetryChase")?.addEventListener("click", () => { modalRoot.innerHTML = ""; ctx.goChase(level.id, monsterObj, openingQuip); });
+    const retryBtn = modalRoot.querySelector("#btnRetryChase");
+    const hofBtn = modalRoot.querySelector("#btnEnterHof");
+    retryBtn?.addEventListener("click", () => { modalRoot.innerHTML = ""; ctx.goChase(level.id, monsterObj, openingQuip); });
     modalRoot.querySelector("#btnFleeMaze")?.addEventListener("click", () => { modalRoot.innerHTML = ""; ctx.goMaze(level.id); });
-    modalRoot.querySelector("#btnEnterHof")?.addEventListener("click", () => { modalRoot.innerHTML = ""; ctx.openHallOfFameEntryModal("caught", level); });
+    hofBtn?.addEventListener("click", () => { modalRoot.innerHTML = ""; ctx.openHallOfFameEntryModal("caught", level); });
+    setTimeout(() => (retryBtn || hofBtn)?.focus(), 40);
   }
 
   function drawArena(ts) {
